@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>客流大数据分析</title>
+    <link rel="stylesheet" href="./styles.css?v=safari-static-canvas-20260703" />
+  </head>
+  <body>
+    <main class="screen">
+      <div class="ambient ambient-left"></div>
+      <div class="ambient ambient-right"></div>
+
+      <header class="topbar" aria-label="页面标题">
+        <div class="slashes slashes-left" aria-hidden="true"></div>
+        <div class="brand">
+          <h1>客流大数据分析</h1>
+        </div>
+        <time class="clock">2026-06-18 15:36:24</time>
+        <div class="slashes slashes-right" aria-hidden="true"></div>
+      </header>
+
+      <section class="kpis" aria-label="关键指标">
+        <article class="kpi-blue">
+          <span class="kpi-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </span>
+          <p>今日客流量</p>
+          <strong>12,580</strong>
+          <small>较昨日 +996人</small>
+        </article>
+        <article class="kpi-indigo">
+          <span class="kpi-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="4" y="7" width="16" height="14" rx="2" />
+              <path d="M9 21V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v16" />
+              <path d="M8 11h2" />
+              <path d="M14 11h2" />
+              <path d="M8 15h2" />
+              <path d="M14 15h2" />
+            </svg>
+          </span>
+          <p>省内游客占比</p>
+          <strong>68.0%</strong>
+          <small>省内人数 8554人</small>
+        </article>
+        <article class="kpi-purple">
+          <span class="kpi-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <ellipse cx="12" cy="5" rx="8" ry="3" />
+              <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+              <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+            </svg>
+          </span>
+          <p>省外游客占比</p>
+          <strong>32.0%</strong>
+          <small>省外人数 4026人</small>
+        </article>
+        <article class="kpi-green">
+          <span class="kpi-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="m22 10-10-5-10 5 10 5 10-5Z" />
+              <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5" />
+            </svg>
+          </span>
+          <p>平均停留时长</p>
+          <strong>3.8小时</strong>
+          <small>较昨日 +0.4小时</small>
+        </article>
+      </section>
+
+      <section class="campus-stage" aria-label="3D校园总览">
+        <canvas class="campus-scene" id="campusScene" width="1598" height="899"></canvas>
+        <aside class="building-card" aria-live="polite">
+          <div class="building-card-title"></div>
+          <dl class="building-card-list"></dl>
+        </aside>
+      </section>
+
+      <section class="panel chart-panel left-a">
+        <div class="panel-heading">
+          <h2>游客画像分析</h2>
+        </div>
+        <div class="profile-grid">
+          <div>
+            <h3>性别比例</h3>
+            <canvas id="geoChart" width="203" height="157"></canvas>
+          </div>
+          <div>
+            <h3>年龄段人数</h3>
+            <canvas id="ageStackChart" width="172" height="157"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel chart-panel left-b">
+        <div class="panel-heading">
+          <h2>投诉数据分析</h2>
+        </div>
+        <div class="complaint-tabs" aria-label="投诉数据周期">
+          <button type="button" class="is-active" data-complaint-mode="daily">日报</button>
+          <button type="button" data-complaint-mode="weekly">周报</button>
+          <button type="button" data-complaint-mode="monthly">月报</button>
+          <button type="button" data-complaint-mode="yearly">年报</button>
+        </div>
+        <div class="complaint-stats">
+          <div><span>投诉总数</span><strong>126</strong></div>
+          <div><span>已处理</span><strong>103</strong></div>
+          <div><span>待处理</span><strong>23</strong></div>
+        </div>
+        <canvas id="skillFlowChart" width="416" height="420"></canvas>
+      </section>
+
+      <section class="panel chart-panel bottom-a">
+        <div class="panel-heading">
+          <h2>客流趋势分析</h2>
+        </div>
+        <div class="traffic-tabs" aria-label="客流趋势周期">
+          <button type="button" class="is-active" data-traffic-mode="recent">近7日客流趋势</button>
+          <button type="button" data-traffic-mode="future">未来7天客流趋势</button>
+        </div>
+        <div class="traffic-stats">
+          <div><span>近7日平均客流</span><strong>10,946</strong></div>
+          <div><span>今日客流人数</span><strong>12,580</strong></div>
+          <div><span>最高客流人数</span><strong>13,420</strong></div>
+        </div>
+        <canvas id="hoursChart" width="416" height="128"></canvas>
+      </section>
+
+      <section class="panel chart-panel right-a">
+        <div class="panel-heading">
+          <h2>游客驻留时长分布</h2>
+        </div>
+        <div class="stay-stats">
+          <div><span>平均停留时长</span><strong>3.8h</strong></div>
+          <div><span>短停留占比</span><strong>18%</strong><em>1小时以内</em></div>
+          <div><span>长停留占比</span><strong>12%</strong><em>5小时以上</em></div>
+        </div>
+        <canvas id="stayDurationChart" width="416" height="142"></canvas>
+      </section>
+
+      <section class="panel chart-panel right-b">
+        <div class="panel-heading">
+          <h2>游客来源占比</h2>
+        </div>
+        <div class="source-tabs" aria-label="游客来源范围">
+          <button type="button" class="is-active">省内来源</button>
+          <button type="button">省外来源</button>
+        </div>
+        <div class="source-gauge" aria-label="省内游客8554人，占比68%">
+          <canvas id="sourceGaugeChart" width="128" height="114"></canvas>
+          <div class="source-gauge-copy">
+            <span>省内游客</span>
+            <strong>8554人</strong>
+          </div>
+        </div>
+        <div class="city-ranking">
+          <h3>TOP10 城市排名</h3>
+          <ol>
+            <li style="--p: 100%"><b>01</b><span>成都</span><em>2,186</em></li>
+            <li style="--p: 86%"><b>02</b><span>绵阳</span><em>1,884</em></li>
+            <li style="--p: 78%"><b>03</b><span>德阳</span><em>1,706</em></li>
+            <li style="--p: 69%"><b>04</b><span>南充</span><em>1,512</em></li>
+            <li style="--p: 63%"><b>05</b><span>宜宾</span><em>1,386</em></li>
+            <li style="--p: 58%"><b>06</b><span>泸州</span><em>1,274</em></li>
+            <li style="--p: 52%"><b>07</b><span>乐山</span><em>1,138</em></li>
+            <li style="--p: 47%"><b>08</b><span>达州</span><em>1,028</em></li>
+            <li style="--p: 41%"><b>09</b><span>自贡</span><em>896</em></li>
+            <li style="--p: 36%"><b>10</b><span>内江</span><em>792</em></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="panel bottom-b">
+        <div class="panel-heading">
+          <h2>重点区域关注</h2>
+        </div>
+        <div class="focus-areas">
+          <div class="focus-area-track">
+            <article>
+              <b>1. 综合实践楼</b>
+              <p>当前 <strong>2,150人</strong><em class="warning">拥挤</em></p>
+            </article>
+            <article>
+              <b>2. 主题馆</b>
+              <p>当前 <strong>1,850人</strong><em class="danger">较拥挤</em></p>
+            </article>
+            <article>
+              <b>3. 餐饮区</b>
+              <p>当前 <strong>1,580人</strong><em class="danger">较拥挤</em></p>
+            </article>
+            <article aria-hidden="true">
+              <b>1. 综合实践楼</b>
+              <p>当前 <strong>2,150人</strong><em class="warning">拥挤</em></p>
+            </article>
+            <article aria-hidden="true">
+              <b>2. 主题馆</b>
+              <p>当前 <strong>1,850人</strong><em class="danger">较拥挤</em></p>
+            </article>
+            <article aria-hidden="true">
+              <b>3. 餐饮区</b>
+              <p>当前 <strong>1,580人</strong><em class="danger">较拥挤</em></p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="./app.js?v=safari-static-canvas-20260703"></script>
+  </body>
+</html>
